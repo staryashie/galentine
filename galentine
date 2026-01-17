@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Galentine? 💕</title>
+
+<style>
+    body {
+        font-family: "Comic Sans MS", cursive;
+        background: linear-gradient(135deg, #ffd6e8, #e6f0ff, #fff1cc);
+        background-size: 400% 400%;
+        animation: bgMove 10s ease infinite;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    @keyframes bgMove {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    .card {
+        background: rgba(255,255,255,0.9);
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        max-width: 420px;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff5fa2;
+    }
+
+    button {
+        border: none;
+        border-radius: 25px;
+        padding: 14px 28px;
+        font-size: 20px;
+        cursor: pointer;
+        margin: 15px;
+        transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+        background-color: #ff5fa2;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #d6d6d6;
+        color: #555;
+    }
+
+    /* Bunny bounce */
+    .bunny {
+        font-size: 80px;
+        animation: bounce 1s infinite;
+        margin-top: 20px;
+    }
+
+    @keyframes bounce {
+        0%, 100% {transform: translateY(0);}
+        50% {transform: translateY(-20px);}
+    }
+
+    .flowers {
+        font-size: 45px;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% {transform: translateY(0);}
+        50% {transform: translateY(-10px);}
+        100% {transform: translateY(0);}
+    }
+
+    /* Heart confetti */
+    .heart {
+        position: fixed;
+        top: -20px;
+        font-size: 20px;
+        animation: fall linear forwards;
+        opacity: 0.9;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="content">
+    <h1>Will you be my Galentine? 💖</h1>
+    <p>Pretty please with extra love 💕</p>
+    <button id="yesBtn" onclick="yesClicked()">Yes 💗</button>
+    <button id="noBtn" onclick="noClicked()">No 🙃</button>
+</div>
+
+<script>
+    let noScale = 1;
+    let yesScale = 1;
+    let confettiInterval;
+
+    function yesClicked() {
+        document.getElementById("content").innerHTML = `
+            <h1>YAYYYY YOU SAID YES!! 💕</h1>
+            <div class="bunny">🐰💃</div>
+            <p>Best Galentine EVER 💖</p>
+            <div class="flowers">🌸💐🌷</div>
+        `;
+        startConfetti();
+    }
+
+    function noClicked() {
+        noScale -= 0.15;
+        yesScale += 0.25;
+
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+
+        if (noScale <= 0.2) {
+            noBtn.style.display = "none";
+        } else {
+            noBtn.style.transform = `scale(${noScale})`;
+        }
+
+        yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    function startConfetti() {
+        confettiInterval = setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = ["💖","💕","💗","💓","💞"][Math.floor(Math.random()*5)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }, 200);
+    }
+</script>
+
+</body>
+</html>
